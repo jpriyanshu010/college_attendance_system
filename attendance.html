@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Attendance | CampusTrack{% endblock %}
+{% block heading %}Attendance{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">DAILY CLASS RECORD</p><h2>Mark attendance</h2></div></div>
+  {% if students and subjects %}
+  <form method="POST">
+    <div class="form-grid two">
+      <label>Subject<select name="subject_id" required>{% for sub in subjects %}<option value="{{ sub.id }}">{{ sub.subject_code }} — {{ sub.subject_name }}</option>{% endfor %}</select></label>
+      <label>Date<input type="date" name="attendance_date" value="{{ today }}" required></label>
+    </div>
+    <div class="table-wrap attendance-table"><table><thead><tr><th>Roll number</th><th>Student name</th><th>Attendance status</th></tr></thead><tbody>
+    {% for s in students %}<tr><td>{{ s.roll_number }}</td><td>{{ s.full_name }}<input type="hidden" name="student_id" value="{{ s.id }}"></td><td><select name="status_{{ s.id }}"><option value="Present">Present</option><option value="Absent">Absent</option></select></td></tr>{% endfor %}
+    </tbody></table></div>
+    <button class="btn" type="submit">Save attendance</button>
+  </form>
+  {% else %}<p class="empty">Add at least one student and one subject before marking attendance.</p>{% endif %}
+</section>
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Attendance records</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Roll number</th><th>Student</th><th>Subject</th><th>Status</th></tr></thead><tbody>
+{% for r in records %}<tr><td>{{ r.attendance_date }}</td><td>{{ r.roll_number }}</td><td>{{ r.full_name }}</td><td>{{ r.subject_name }}</td><td><span class="status {{ r.status|lower }}">{{ r.status }}</span></td></tr>{% else %}<tr><td colspan="5" class="empty">No attendance records yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

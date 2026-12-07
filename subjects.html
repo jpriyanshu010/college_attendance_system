@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Subjects | CampusTrack{% endblock %}
+{% block heading %}Subjects{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">SUBJECT DIRECTORY</p><h2>Add a subject</h2></div></div>
+  <form method="POST" class="form-grid two">
+    <label>Subject code<input name="subject_code" required placeholder="e.g. CS101"></label>
+    <label>Subject name<input name="subject_name" required placeholder="e.g. Python Programming"></label>
+    <button class="btn" type="submit">Add subject</button>
+  </form>
+</section>
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">AVAILABLE SUBJECTS</p><h2>Subject list</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Subject name</th></tr></thead><tbody>
+{% for s in subjects %}<tr><td>{{ s.subject_code }}</td><td>{{ s.subject_name }}</td></tr>{% else %}<tr><td colspan="2" class="empty">No subjects added yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CampusTrack{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<section class="welcome">
+  <div><p class="eyebrow light">ATTENDANCE OVERVIEW</p><h2>Welcome to CampusTrack</h2><p>Manage students, subjects and daily attendance in one place.</p></div>
+  <div class="welcome-mark">CT</div>
+</section>
+<section class="stats">
+  <article class="stat-card"><span class="stat-icon blue">♙</span><p>Total Students</p><strong>{{ total_students }}</strong></article>
+  <article class="stat-card"><span class="stat-icon purple">▤</span><p>Total Subjects</p><strong>{{ total_subjects }}</strong></article>
+  <article class="stat-card"><span class="stat-icon green">✓</span><p>Present Today</p><strong>{{ present_today }}</strong></article>
+</section>
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Manage your college</h2></div></div>
+  <div class="quick-links">
+    <a href="{{ url_for('students') }}"><b>＋</b><span><strong>Add students</strong><small>Register student details</small></span><i>→</i></a>
+    <a href="{{ url_for('subjects') }}"><b>▤</b><span><strong>Manage subjects</strong><small>Add and view subjects</small></span><i>→</i></a>
+    <a href="{{ url_for('attendance') }}"><b>✓</b><span><strong>Mark attendance</strong><small>Record present or absent</small></span><i>→</i></a>
+  </div>
+</section>
+{% endblock %}

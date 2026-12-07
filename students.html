@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Students | CampusTrack{% endblock %}
+{% block heading %}Students{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">STUDENT DIRECTORY</p><h2>Add a student</h2></div></div>
+  <form method="POST" class="form-grid">
+    <label>Roll number<input name="roll_number" required placeholder="e.g. CS2026001"></label>
+    <label>Full name<input name="full_name" required placeholder="Student full name"></label>
+    <label>Course<input name="course" required placeholder="e.g. BCA"></label>
+    <label>Semester<input name="semester" type="number" min="1" max="12" required placeholder="e.g. 2"></label>
+    <label>Section<input name="section" value="A" maxlength="10"></label>
+    <button class="btn" type="submit">Add student</button>
+  </form>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">REGISTERED RECORDS</p><h2>Student list <span class="count">{{ students|length }}</span></h2></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Roll number</th><th>Student name</th><th>Course</th><th>Semester</th><th>Section</th></tr></thead><tbody>
+  {% for s in students %}<tr><td>{{ s.roll_number }}</td><td>{{ s.full_name }}</td><td>{{ s.course }}</td><td>{{ s.semester }}</td><td>{{ s.section }}</td></tr>
+  {% else %}<tr><td colspan="5" class="empty">No students added yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}
